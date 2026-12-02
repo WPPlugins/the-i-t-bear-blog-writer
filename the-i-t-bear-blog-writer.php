@@ -3,7 +3,7 @@
  * Plugin Name: The I.T. Bear Blog Writer
  * Plugin URI: https://www.theitbear.nz/plugins-and-software/bear-blog-writer/
  * Description: Front-end write desk at /write-blog. Pick a template, write, and publish without using wp-admin.
- * Version: 1.0.11
+ * Version: 1.0.13
  * Author: The I.T. Bear
  * Author URI: https://www.theitbear.nz/
  * License: GPLv2 or later
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TIBBW_VERSION', '1.0.11' );
+define( 'TIBBW_VERSION', '1.0.13' );
 define( 'TIBBW_PLUGIN_FILE', __FILE__ );
 define( 'TIBBW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TIBBW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

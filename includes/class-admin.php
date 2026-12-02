@@ -15,6 +15,7 @@ final class TIBBW_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'permalink_notice' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'permalink_structure_changed_notice' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 		add_action( 'wp_ajax_tibbw_admin_save', array( __CLASS__, 'ajax_save' ) );
 		add_filter( 'admin_footer_text', array( __CLASS__, 'footer_left' ), 20 );
@@ -38,9 +39,34 @@ final class TIBBW_Admin {
 		}
 		$url = admin_url( 'options-permalink.php' );
 		echo '<div class="notice notice-warning"><p>';
-		echo esc_html( 'The I.T. Bear Blog Writer needs pretty permalinks for /write-blog and /blog. This site is on Plain (?page_id=…).' );
+		echo esc_html( 'The I.T. Bear Blog Writer needs pretty permalinks for the write desk and the Blog list. This site is on Plain (?page_id=…).' );
 		echo ' <a href="' . esc_url( $url ) . '">' . esc_html( 'Open Permalinks' ) . '</a>';
-		echo ' ' . esc_html( 'and choose Post name (or another non-Plain option), then Save.' );
+		echo ' ' . esc_html( 'and Save, or re-save the Blog list URL slug.' );
+		echo '</p></div>';
+	}
+
+	/**
+	 * One-shot notice after we set post URLs under the Blog list slug.
+	 */
+	public static function permalink_structure_changed_notice(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$slug = get_option( 'tibbw_permalink_structure_notice', '' );
+		if ( ! is_string( $slug ) || '' === $slug ) {
+			return;
+		}
+		delete_option( 'tibbw_permalink_structure_notice' );
+		$example = home_url( '/' . $slug . '/your-post-title/' );
+		echo '<div class="notice notice-success is-dismissible"><p>';
+		echo esc_html(
+			sprintf(
+				/* translators: 1: URL slug (e.g. blog), 2: example post URL */
+				__( 'The I.T. Bear Blog Writer set post URLs under /%1$s/. New posts look like %2$s. Change the Blog list URL slug anytime to move that prefix.', 'the-i-t-bear-blog-writer' ),
+				$slug,
+				$example
+			)
+		);
 		echo '</p></div>';
 	}
 
@@ -299,7 +325,7 @@ final class TIBBW_Admin {
 			<p class="tibbw-admin-actions">
 				<a class="tibbw-admin-glass-btn is-primary" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer">Open write desk</a>
 				<?php if ( $blog_url ) : ?>
-					<a class="tibbw-admin-glass-btn" href="<?php echo esc_url( $blog_url ); ?>" target="_blank" rel="noopener noreferrer">Blog page</a>
+					<a class="tibbw-admin-glass-btn" href="<?php echo esc_url( $blog_url ); ?>" target="_blank" rel="noopener noreferrer" data-tibbw-blog-page-btn="1">Blog page</a>
 				<?php endif; ?>
 			</p>
 

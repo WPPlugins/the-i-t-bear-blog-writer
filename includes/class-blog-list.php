@@ -19,6 +19,61 @@ final class TIBBW_Blog_List {
 		add_shortcode( self::SHORTCODE, array( __CLASS__, 'shortcode' ) );
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
+		// Keep post permalinks under the Blog list slug (e.g. /blog/%postname%/).
+		add_action( 'init', array( __CLASS__, 'sync_post_permalinks' ), 1 );
+	}
+
+	/**
+	 * Force WordPress post URLs to /{blog-list-slug}/%postname%/.
+	 * Slug blog → /blog/title/; slug news → /news/title/.
+	 *
+	 * Uses WP_Rewrite::set_permalink_structure() so rules rebuild from the new
+	 * structure (update_option + soft flush can leave stale root post rules).
+	 *
+	 * @return bool True when the permalink structure or rewrite rules were changed.
+	 */
+	public static function sync_post_permalinks(): bool {
+		$slug = self::settings()['slug'];
+		if ( '' === $slug ) {
+			$slug = self::DEFAULT_SLUG;
+		}
+		$desired  = '/' . $slug . '/%postname%/';
+		$current  = (string) get_option( 'permalink_structure', '' );
+		$rules_ok = self::permalink_rules_match_slug( $slug );
+		if ( $current === $desired && $rules_ok ) {
+			return false;
+		}
+
+		global $wp_rewrite;
+		if ( $wp_rewrite instanceof WP_Rewrite ) {
+			$wp_rewrite->set_permalink_structure( $desired );
+			$wp_rewrite->flush_rules( true );
+		} else {
+			update_option( 'permalink_structure', $desired );
+			flush_rewrite_rules( true );
+		}
+
+		if ( $current !== $desired ) {
+			update_option( 'tibbw_permalink_structure_notice', $slug, false );
+		}
+		return true;
+	}
+
+	/**
+	 * True when rewrite rules already route /{slug}/post-name/ to a post.
+	 */
+	private static function permalink_rules_match_slug( string $slug ): bool {
+		$rules = get_option( 'rewrite_rules' );
+		if ( ! is_array( $rules ) || array() === $rules ) {
+			return false;
+		}
+		$prefix = $slug . '/';
+		foreach ( $rules as $pat => $dest ) {
+			if ( 0 === strpos( (string) $pat, $prefix ) && false !== strpos( (string) $dest, 'name=' ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -90,6 +145,7 @@ final class TIBBW_Blog_List {
 		$clean = self::sanitize_settings( $raw );
 		update_option( self::OPTION_SETTINGS, $clean, false );
 		self::ensure_page( true );
+		self::sync_post_permalinks();
 		return $clean;
 	}
 

@@ -4,7 +4,7 @@ Tags: frontend, blog, writing, authors, templates
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.11
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,12 @@ No. This download is the free WordPress.org plugin with zero licence checks or e
 
 == Changelog ==
 
+= 1.0.13 =
+* Admin Blog page button updates immediately when the Blog list URL slug is saved (no refresh needed).
+
+= 1.0.12 =
+* Post URLs follow the Blog list URL slug (for example /blog/title/). Hard-flush permalinks so routes stay correct when the slug is saved or rules drift.
+
 = 1.0.11 =
 * Directory listing copy: simpler, intuitive write / edit / publish language. Premium note lists upgrades without naming Cave.
 
@@ -111,6 +117,12 @@ No. This download is the free WordPress.org plugin with zero licence checks or e
 * Initial WordPress.org release of The I.T. Bear Blog Writer.
 
 == Upgrade Notice ==
+
+= 1.0.13 =
+Blog page button follows the saved Blog list URL slug without a refresh.
+
+= 1.0.12 =
+Post URLs sit under the Blog list slug (same idea as Cave). Includes 1.0.11 listing copy.
 
 = 1.0.11 =
 Clearer directory listing copy. Same plugin behaviour as 1.0.10.

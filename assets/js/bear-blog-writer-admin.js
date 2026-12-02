@@ -526,6 +526,9 @@
 							liveLink.setAttribute('href', json.data.url);
 							liveLink.textContent = json.data.url;
 						}
+						document.querySelectorAll('[data-tibbw-blog-page-btn]').forEach(function (btn) {
+							btn.setAttribute('href', json.data.url);
+						});
 					}
 					if (json.data.slug_note) {
 						setStatus('Saved — slug in use, using “' + json.data.slug_note + '” instead', 'is-ok');

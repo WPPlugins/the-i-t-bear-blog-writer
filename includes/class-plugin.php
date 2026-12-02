@@ -52,6 +52,7 @@ final class TIBBW_Plugin {
 		TIBBW_Templates::maybe_seed_defaults();
 		TIBBW_Page::ensure_page();
 		TIBBW_Blog_List::ensure_page( false );
+		TIBBW_Blog_List::sync_post_permalinks();
 		flush_rewrite_rules( false );
 	}
 
