@@ -4,7 +4,7 @@ Tags: frontend, blog, writing, authors, templates
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,9 @@ No. This download is the free WordPress.org plugin with zero licence checks or e
 
 == Changelog ==
 
+= 1.0.14 =
+* Dual-load fail-safe: soft boot if Bear Blog Writer (Cave) is already loaded; deactivate this WordPress.org copy when Cave is active.
+
 = 1.0.13 =
 * Admin Blog page button updates immediately when the Blog list URL slug is saved (no refresh needed).
 
@@ -117,6 +120,9 @@ No. This download is the free WordPress.org plugin with zero licence checks or e
 * Initial WordPress.org release of The I.T. Bear Blog Writer.
 
 == Upgrade Notice ==
+
+= 1.0.14 =
+Stops a white screen if Cave and this plugin are both active (Cave stays on).
 
 = 1.0.13 =
 Blog page button follows the saved Blog list URL slug without a refresh.

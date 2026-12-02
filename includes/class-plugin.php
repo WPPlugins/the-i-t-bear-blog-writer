@@ -46,6 +46,12 @@ final class TIBBW_Plugin {
 	}
 
 	public static function activate(): void {
+		require_once TIBBW_PLUGIN_DIR . 'includes/dual-load-boot.php';
+		if ( tibbw_dual_cave_is_active() ) {
+			tibbw_dual_deactivate( plugin_basename( TIBBW_PLUGIN_FILE ) );
+			tibbw_dual_flag_notice( 'org_yielded_to_cave' );
+			return;
+		}
 		require_once TIBBW_PLUGIN_DIR . 'includes/class-page.php';
 		require_once TIBBW_PLUGIN_DIR . 'includes/class-blog-list.php';
 		require_once TIBBW_PLUGIN_DIR . 'includes/class-templates.php';
