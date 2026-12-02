@@ -1,0 +1,634 @@
+/* Public single, simple blog list, and desk live preview. */
+
+:root {
+  --tibbw-look-bg: #f3efe8;
+  --tibbw-look-bg-solid: #f3efe8;
+  --tibbw-look-text: #1c1917;
+  --tibbw-look-muted: #57534e;
+  --tibbw-look-accent: #b45309;
+  --tibbw-look-accent-text: #fff8f0;
+  --tibbw-look-panel: #faf7f2;
+  --tibbw-look-border: #e7e0d6;
+  --tibbw-look-topbar: #1c1917;
+  --tibbw-look-topbar-text: #faf7f2;
+  --tibbw-look-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tibbw-look-font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tibbw-look-radius: 10px;
+}
+
+.tibbw-look-surface {
+  color: var(--tibbw-look-text);
+  font-family: var(--tibbw-look-font-body);
+  background: var(--tibbw-look-bg);
+  box-sizing: border-box;
+}
+
+.tibbw-look-surface .tibbw-post-title,
+.tibbw-look-surface h1,
+.tibbw-look-surface h2,
+.tibbw-look-surface h3 {
+  font-family: var(--tibbw-look-font-heading);
+  color: var(--tibbw-look-text);
+}
+
+.tibbw-look-surface a {
+  color: var(--tibbw-look-accent);
+}
+
+/*
+ * Public writer posts: Look paints the whole page (not a content island).
+ * Theme header/footer keep their own backgrounds.
+ */
+body.tibbw-writer-post {
+  background: var(--tibbw-look-bg);
+  color: var(--tibbw-look-text);
+  font-family: var(--tibbw-look-font-body);
+}
+
+body.tibbw-writer-post .wrap,
+body.tibbw-writer-post main,
+body.tibbw-writer-post .entry-content,
+body.tibbw-writer-post .tibbw-look-surface {
+  background: transparent;
+}
+
+/* Theme hero / entry title off — tibbw-post-title is the source of truth. */
+body.tibbw-writer-post .page-hero,
+body.tibbw-writer-post .page-header,
+body.tibbw-writer-post h1.entry-title {
+  display: none !important;
+}
+
+/* Replace the padding .page-hero used to clear the site menu. */
+body.tibbw-writer-post .entry-content {
+  max-width: none;
+  padding-top: 5.5rem;
+}
+
+@media (max-width: 768px) {
+  body.tibbw-writer-post .entry-content {
+    padding-top: 3rem;
+  }
+}
+
+.tibbw-post-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+  gap: 0.85rem 2.25rem;
+  align-items: stretch;
+  margin: 0 0 2.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tibbw-post-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-height: 100%;
+  padding-right: 0.35rem;
+  max-width: 36rem;
+}
+
+.tibbw-post-date {
+  margin: 0;
+  color: var(--tibbw-look-muted);
+  font-size: 0.88rem;
+  flex: 0 0 auto;
+}
+
+.tibbw-post-meta-mid {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.65rem 0;
+  min-height: 0;
+}
+
+.tibbw-post-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-family: var(--tibbw-look-font-heading);
+  color: var(--tibbw-look-text);
+}
+
+.tibbw-post-lede {
+  margin: 0.45rem 0 0;
+  color: var(--tibbw-look-muted);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.tibbw-post-meta-foot {
+  flex: 0 0 auto;
+  margin-top: 0;
+}
+
+.tibbw-post-byline {
+  margin: 0;
+  color: var(--tibbw-look-muted);
+  font-size: 0.95rem;
+}
+
+.tibbw-post-media {
+  min-width: 0;
+  align-self: stretch;
+}
+
+.tibbw-post-featured,
+.tibbw-post-media img.tibbw-has-focal {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: var(--tibbw-fx, 50%) var(--tibbw-fy, 50%);
+  border-radius: 10px;
+}
+
+/* Without an image, stack normally — no forced vertical spread. */
+.tibbw-post-header:not(.has-media) .tibbw-post-meta {
+  display: block;
+}
+
+.tibbw-post-header:not(.has-media) .tibbw-post-meta-mid {
+  display: block;
+  padding: 0.35rem 0 0.55rem;
+  flex: none;
+}
+
+.tibbw-post-header:not(.has-media) .tibbw-post-date {
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 782px) {
+  .tibbw-post-header {
+    grid-template-columns: 1fr;
+    margin-bottom: 2rem;
+  }
+
+  .tibbw-post-meta {
+    display: block;
+  }
+
+  .tibbw-post-meta-mid {
+    display: block;
+    padding: 0.4rem 0 0.55rem;
+  }
+
+  .tibbw-post-title {
+    font-size: clamp(1.75rem, 7vw, 2.35rem);
+  }
+
+  .tibbw-post-date {
+    margin-bottom: 0.25rem;
+  }
+
+  .tibbw-post-meta-foot {
+    margin-bottom: 0.85rem;
+  }
+}
+
+.tibbw-slot-photo {
+  margin: 1.1rem 0;
+  padding: 0;
+  max-width: 100%;
+}
+
+.tibbw-slot-photo.is-d-width-hug,
+.tibbw-slot-photo.is-width-hug {
+  max-width: 18rem;
+}
+
+.tibbw-slot-photo.is-d-width-medium,
+.tibbw-slot-photo.is-width-medium {
+  max-width: 28rem;
+}
+
+.tibbw-slot-photo.is-d-width-full,
+.tibbw-slot-photo.is-width-full {
+  max-width: 100%;
+}
+
+.tibbw-slot-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.tibbw-slot-photo.is-d-format-landscape .tibbw-slot-photo-img,
+.tibbw-slot-photo.is-d-format-portrait .tibbw-slot-photo-img,
+.tibbw-slot-photo.is-d-format-square .tibbw-slot-photo-img,
+.tibbw-slot-photo.is-d-format-editorial .tibbw-slot-photo-img,
+.tibbw-slot-photo.is-format-landscape .tibbw-slot-photo-img,
+.tibbw-slot-photo.is-format-portrait .tibbw-slot-photo-img,
+.tibbw-slot-photo.is-format-square .tibbw-slot-photo-img,
+.tibbw-slot-photo.is-format-editorial .tibbw-slot-photo-img {
+  object-fit: cover;
+  object-position: var(--tibbw-fx, 50%) var(--tibbw-fy, 50%);
+}
+
+.tibbw-slot-photo.is-d-format-landscape .tibbw-slot-photo-img,
+.tibbw-slot-photo.is-format-landscape .tibbw-slot-photo-img {
+  aspect-ratio: 16 / 9;
+}
+
+.tibbw-slot-photo.is-d-format-portrait .tibbw-slot-photo-img,
+.tibbw-slot-photo.is-format-portrait .tibbw-slot-photo-img {
+  aspect-ratio: 9 / 16;
+}
+
+.tibbw-slot-photo.is-d-format-square .tibbw-slot-photo-img,
+.tibbw-slot-photo.is-format-square .tibbw-slot-photo-img {
+  aspect-ratio: 1 / 1;
+}
+
+.tibbw-slot-photo.is-d-format-editorial .tibbw-slot-photo-img,
+.tibbw-slot-photo.is-format-editorial .tibbw-slot-photo-img {
+  aspect-ratio: 4 / 5;
+}
+
+@media (max-width: 782px) {
+  .tibbw-slot-photo.is-m-width-hug {
+    max-width: 18rem;
+  }
+
+  .tibbw-slot-photo.is-m-width-medium {
+    max-width: 28rem;
+  }
+
+  .tibbw-slot-photo.is-m-width-full {
+    max-width: 100%;
+  }
+
+  .tibbw-slot-photo.is-d-format-landscape .tibbw-slot-photo-img,
+  .tibbw-slot-photo.is-d-format-portrait .tibbw-slot-photo-img,
+  .tibbw-slot-photo.is-d-format-square .tibbw-slot-photo-img,
+  .tibbw-slot-photo.is-d-format-editorial .tibbw-slot-photo-img,
+  .tibbw-slot-photo.is-format-landscape .tibbw-slot-photo-img,
+  .tibbw-slot-photo.is-format-portrait .tibbw-slot-photo-img,
+  .tibbw-slot-photo.is-format-square .tibbw-slot-photo-img,
+  .tibbw-slot-photo.is-format-editorial .tibbw-slot-photo-img {
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .tibbw-slot-photo.is-m-format-landscape .tibbw-slot-photo-img,
+  .tibbw-slot-photo.is-m-format-portrait .tibbw-slot-photo-img,
+  .tibbw-slot-photo.is-m-format-square .tibbw-slot-photo-img,
+  .tibbw-slot-photo.is-m-format-editorial .tibbw-slot-photo-img {
+    object-fit: cover;
+    object-position: var(--tibbw-mfx, 50%) var(--tibbw-mfy, 50%);
+  }
+
+  .tibbw-slot-photo.is-m-format-landscape .tibbw-slot-photo-img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .tibbw-slot-photo.is-m-format-portrait .tibbw-slot-photo-img {
+    aspect-ratio: 9 / 16;
+  }
+
+  .tibbw-slot-photo.is-m-format-square .tibbw-slot-photo-img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .tibbw-slot-photo.is-m-format-editorial .tibbw-slot-photo-img {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.tibbw-slot-photo-caption {
+  margin: 0.45rem 0 0;
+  color: var(--tibbw-look-muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.tibbw-post-column {
+  width: 100%;
+  max-width: 46rem;
+  box-sizing: border-box;
+  margin-left: 0;
+  margin-right: auto;
+  color: var(--tibbw-look-text);
+  font-family: var(--tibbw-look-font-body);
+}
+
+.tibbw-post-column.is-layout-left-narrow {
+  max-width: 36rem;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.tibbw-post-column.is-layout-left-medium {
+  max-width: 46rem;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.tibbw-post-column.is-layout-left-wide {
+  max-width: 58rem;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.tibbw-post-column.is-layout-centre-medium {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tibbw-post-column.is-layout-centre-wide {
+  max-width: 58rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+img.tibbw-has-focal {
+  object-position: var(--tibbw-fx, 50%) var(--tibbw-fy, 50%);
+}
+
+@media (max-width: 782px) {
+  img.tibbw-has-focal {
+    object-position: var(--tibbw-mfx, 50%) var(--tibbw-mfy, 50%);
+  }
+}
+
+
+/* P7 — Blog list page */
+/* Theme page.php uses .wrap.prose (44rem). Open it to the site wrap width. */
+body.tibbw-blog-list-page .wrap.prose,
+body.tibbw-blog-list-page .prose,
+body.tibbw-blog-list-page .entry-content,
+body.tibbw-blog-list-page .wp-block-post-content,
+body.tibbw-blog-list-page .post-content,
+body.tibbw-blog-list-page article .entry-content {
+  max-width: var(--max, 1180px);
+  width: 100%;
+}
+
+/* One title — ours. Theme page hero / entry title duplicates the Blog list heading. */
+body.tibbw-blog-list-page .page-hero,
+body.tibbw-blog-list-page .page-header,
+body.tibbw-blog-list-page h1.entry-title {
+  display: none !important;
+}
+
+/* Clear space under fixed site menu (page-hero used to do this). */
+body.tibbw-blog-list-page .wrap.prose,
+body.tibbw-blog-list-page .prose {
+  padding-top: 5.5rem;
+}
+
+@media (max-width: 768px) {
+  body.tibbw-blog-list-page .wrap.prose,
+  body.tibbw-blog-list-page .prose {
+    padding-top: 3rem;
+  }
+}
+
+/*
+ * Match blog list: stay on the theme canvas (transparent).
+ * Use Elementor / theme text vars — body { color } is often still dark on a
+ * black page-builder background, so plain inherit is not enough.
+ */
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list.tibbw-look-surface,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-look-surface.tibbw-blog-list {
+  background: transparent;
+  color: var(--e-global-color-text, var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, inherit)));
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0.25rem 0 1.5rem;
+  box-sizing: border-box;
+  font-family: var(--tibbw-look-font-body, inherit);
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-header {
+  margin: 0 0 1.75rem;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--tibbw-look-font-heading, inherit);
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  line-height: 1.15;
+  color: var(--tibbw-look-text, inherit);
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-lede {
+  margin: 0 0 1.25rem;
+  max-width: 42rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--tibbw-look-text, inherit);
+  opacity: 0.88;
+}
+
+
+
+body.tibbw-blog-list-page .tibbw-blog-list-empty {
+  color: var(--tibbw-look-text, inherit);
+  opacity: 0.8;
+  margin: 0.5rem 0 0;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-items {
+  display: grid;
+  gap: 1.75rem;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-item {
+  display: grid;
+  gap: 1rem;
+  padding: 0 0 1.75rem;
+  border-bottom: 1px solid var(--tibbw-look-border, #efeae3);
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-item.has-thumb {
+  align-items: start;
+}
+
+@media (min-width: 720px) {
+  body.tibbw-blog-list-page .tibbw-blog-list-item.has-thumb {
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-thumb {
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(26, 20, 16, 0.14);
+  background: transparent;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-date {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  color: var(--tibbw-look-text, #1c1917);
+  opacity: 0.72;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-item-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--tibbw-look-font-heading, inherit);
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--tibbw-look-text, inherit);
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-item-title a {
+  color: var(--tibbw-look-text, inherit);
+  text-decoration: none;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-item-title a:hover,
+body.tibbw-blog-list-page .tibbw-blog-list-item-title a:focus {
+  color: var(--tibbw-look-accent, #de8633);
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-meta {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--tibbw-look-text, #1c1917);
+  opacity: 0.72;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-blurb {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--tibbw-look-text, inherit);
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-pager {
+  margin: 1.75rem 0 0;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-pager .page-numbers {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-pager .page-numbers li {
+  margin: 0;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-pager a,
+body.tibbw-blog-list-page .tibbw-blog-list-pager span {
+  display: inline-block;
+  padding: 0.35rem 0.45rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--tibbw-look-text, inherit);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-pager a:hover,
+body.tibbw-blog-list-page .tibbw-blog-list-pager a:focus {
+  color: var(--tibbw-look-accent, #de8633);
+  text-decoration: underline;
+}
+
+body.tibbw-blog-list-page .tibbw-blog-list-pager .current {
+  background: transparent;
+  color: var(--tibbw-look-accent, #de8633);
+  font-weight: 700;
+}
+
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-title,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-lede,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-empty,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-date,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-item-title,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-item-title a,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-meta,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-blurb,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-pager a,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-pager span {
+  color: var(--e-global-color-text, var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, inherit)));
+}
+
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-item {
+  border-bottom-color: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-item-title a:hover,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-item-title a:focus,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-pager a:hover,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-pager a:focus,
+body.tibbw-blog-list-page.tibbw-look-match .tibbw-blog-list-pager .current {
+  color: var(--e-global-color-accent, var(--tibbw-look-accent, #de8633));
+}
+
+@media (max-width: 719px) {
+  body.tibbw-blog-list-page .tibbw-blog-list-thumb {
+    max-width: 22rem;
+  }
+}
+
+
+.tibbw-blog-by {
+  margin: 1.25rem 0 0;
+  padding: 0.65rem 0 0;
+  border-top: 1px solid rgba(27, 21, 17, 0.12);
+  font-family: Outfit, system-ui, sans-serif;
+}
+
+.tibbw-blog-by-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: #1b1511;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tibbw-blog-by-link:hover,
+.tibbw-blog-by-link:focus {
+  color: #de8633;
+}
+
+.tibbw-blog-by-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.tibbw-app > .tibbw-blog-by {
+  margin: 0 1.25rem 1.25rem;
+  padding-top: 0.85rem;
+}
+
