@@ -4,85 +4,86 @@ Tags: frontend, blog, writing, authors, templates
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Front-end write desk at /write-blog. Pick a template, write, and publish without using wp-admin.
+An intuitive write desk so your team can easily write, edit, and publish blogs.
 
 == Description ==
 
-The I.T. Bear Blog Writer adds a **front-end write desk** at `/write-blog` so logged-in editors, authors, and contributors can draft and publish posts without opening `wp-admin`.
-
-Writers pick from structured **blog templates** (`Simple` or `How-to`), fill in clean section boxes, adjust the featured photo focus for desktop and mobile, watch a live preview beside the form, and publish standard WordPress posts that follow your active theme.
+The I.T. Bear Blog Writer makes blogging on WordPress simple. Give access to contributors, staff, colleagues, or anyone with a normal WordPress login. They get an intuitive **front-end write desk** that is easy to use: pick a **blog template**, write, edit, and publish (or submit for review). No digging through the WordPress backend. Posts stay normal WordPress posts and follow your theme.
 
 = What you get in this WordPress.org copy =
 
-* **Front-end write desk** at `/write-blog` (`noindex, nofollow, noarchive` and excluded from sitemaps)
-* **Blog templates** (`Simple` and `How-to`) with **Lock to one** or **Show templates on create**
-* **Side-by-side live preview** on desktop and an **Editing / Preview** toggle on mobile
-* **Auto-save** drafts (default On, with a toggle on the desk)
-* **Featured photo dual focus** (separate desktop and mobile crop focus points) plus five post column layouts
-* **Author byline**, categories, and tags while respecting standard WordPress role capabilities (`Administrator`, `Editor`, `Author`, and `Contributor` submit-for-review)
-* **Look Match** — samples your active theme’s fonts and colours so the desk and posts stay on-brand
-* **Public Blog list page** (simple list with featured thumbnails, categories, tags, blurb, and pagination — never overwrites an existing `/blog` page)
+* An intuitive write desk for **writers without wp-admin** know-how (a simple **front-end write desk**, not the full dashboard)
+* Two **blog templates**: **Simple** and **How-to** (lock everyone to one, or let writers choose)
+* Live preview beside the form on desktop; Edit / Preview toggle on phone
+* Auto-save drafts (on by default; can turn off)
+* Featured photo with separate desktop and mobile crop focus, plus layout width choices
+* Author name on the post, categories, and tags. Contributors submit for review; Authors and above can publish
+* **Look Match** uses your theme's fonts and colours so the desk and posts stay on-brand
+* A public Blog list page with thumbnails, categories, tags, short blurbs, and pages
 
-= Bear Blog Writer (Premium) =
+= Premium =
 
-Bear Blog Writer is a separate plugin available from The I.T. Bear (Bear Cave). This WordPress.org copy is complete on its own and does not install Premium in place. Open **Go Premium** in the menu to see what the separate Bear Cave plugin adds (invited writer-only logins without `wp-admin`, Editor/Approver queue, Story/Education/Product launch/Custom block templates with Gallery/Video/CTA/FAQ, Custom Look colours and fonts, Schedule wizard, and Blog list Cards/Carousel/Featured layouts + live search).
+This WordPress.org copy stands alone. Open **Go Premium** in the menu to see what the separate Premium plugin adds, including writer-only logins, an approval queue, extra templates (Story, Education, Product launch, Custom), Custom Look colours and fonts, a schedule wizard, and Blog list cards, carousel, and live search.
 
 = Font & Asset Credits =
 
-* **Outfit** typeface (`assets/fonts/outfit-*.woff2`) — Copyright The Outfit Project Authors, licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/) (GPL-compatible).
-* Plugin icons and artwork — Copyright The I.T. Bear, licensed under GPLv2 or later.
+* **Outfit** typeface (`assets/fonts/outfit-*.woff2`). Copyright The Outfit Project Authors, licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/) (GPL-compatible).
+* Plugin icons and artwork. Copyright The I.T. Bear, licensed under GPLv2 or later.
 
 == External services ==
 
 This WordPress.org plugin does **not** connect to any external API or phone home. All writing, autosaving, template rendering, theme colour/font sampling, and blog listing run locally inside your WordPress site.
 
-The admin screens and the logged-in `/write-blog` desk include a normal link to [The I.T. Bear Blog Writer page](https://www.theitbear.nz/plugins-and-software/bear-blog-writer/). No credit link is added to your public blog posts or visitor-facing pages.
+The admin screens and the logged-in write desk include a normal link to [The I.T. Bear Blog Writer page](https://www.theitbear.nz/plugins-and-software/bear-blog-writer/). No credit link is added to your public blog posts or visitor-facing pages.
 
 == Installation ==
 
-1. In WordPress, go to **Plugins → Add Plugin**, search for **The I.T. Bear Blog Writer**, and install it — or upload the zip under **Plugins → Add Plugin → Upload Plugin**.
+1. In WordPress, go to **Plugins → Add Plugin**, search for **The I.T. Bear Blog Writer**, and install it, or upload the zip under **Plugins → Add Plugin → Upload Plugin**.
 2. Activate **The I.T. Bear Blog Writer**. Ensure **Settings → Permalinks** uses **Post name** (or another non-Plain structure).
-3. Open **The I.T. Bear Blog Writer** in the admin menu to view your `/write-blog` desk link, configure your **Blog list** page, or refresh **Look Match** from your active theme.
+3. Open **The I.T. Bear Blog Writer** in the admin menu for the write desk link, Blog list settings, or **Look Match**.
 4. Open **Templates** to lock all new posts to one outline or let writers choose between **Simple** and **How-to**.
 
 == Frequently Asked Questions ==
 
 = How does this help writers without wp-admin experience? =
 
-Many team members write well yet freeze inside the full WordPress dashboard. Giving **writers without wp-admin** maze clutter a single `/write-blog` **front-end write desk** lets them log in, pick a template, see a live preview, and save or publish using their normal WordPress account permissions. (Invited writer-only seats that block `/wp-admin` completely are part of the separate Bear Blog Writer Premium plugin.)
+Many people write well but freeze in the full WordPress dashboard. This plugin gives **writers without wp-admin** know-how an intuitive **front-end write desk**: log in, pick a **blog template**, preview as you go, then save, edit, or publish with normal WordPress permissions. Writer-only logins that never open the backend are part of the separate Premium plugin.
 
 = What blog templates are included? =
 
-Two **blog templates** ship in this free WordPress.org copy: **Simple** (Introduction, two headed sections, and Closing) and **How-to** (Introduction, Steps 1–3, and Closing). Empty sections are automatically omitted when you publish so no stray headings appear. Administrators can lock every new post to one template or let writers choose on create.
+Two **blog templates** ship in this free WordPress.org copy: **Simple** (Introduction, two headed sections, and Closing) and **How-to** (Introduction, Steps 1–3, and Closing). Empty sections are omitted when you publish. Administrators can lock every new post to one template or let writers choose on create.
 
 = Does this replace the WordPress block editor or existing posts? =
 
-No. Posts created from `/write-blog` are standard WordPress `post` entries rendered by your theme, and `wp-admin` remains available as usual. Activating the plugin never overwrites an existing `/blog` or `/write-blog` page — if a slug is already taken, it creates its page on the next free slug (such as `blog-2`).
+No. Posts from the write desk are standard WordPress posts rendered by your theme. The WordPress dashboard remains available as usual. Activating the plugin never overwrites an existing Blog list or write desk page. If a slug is already taken, it uses the next free slug.
 
 = How do WordPress roles and Contributors work on the write desk? =
 
-Standard WordPress capabilities apply. Administrators, Editors, and Authors see **Publish now** and can upload featured photos. Contributors (who do not have `publish_posts` in WordPress) see **Submit for review**, which saves their post as `pending` for an Editor or Administrator to review.
+Standard WordPress capabilities apply. Administrators, Editors, and Authors see **Publish now** and can upload featured photos. Contributors see **Submit for review**, which saves the post as pending for an Editor or Administrator.
 
 = Does this plugin add a credit link to my public blog posts? =
 
-No. No credit link or badge is added to your published posts or public pages. A small link appears only inside `wp-admin` plugin screens and on the logged-in `/write-blog` desk.
+No. No credit link or badge is added to your published posts or public pages. A small link appears only inside plugin admin screens and on the logged-in write desk.
 
-= Is this the same download as Bear Blog Writer on Bear Cave? =
+= Is this the same as the Premium plugin? =
 
-No. This download is **The I.T. Bear Blog Writer** on WordPress.org — a standalone free plugin with zero licence checks or external API calls. **Bear Blog Writer** on Bear Cave is a separate plugin download for sites that want writer-only seats, approval workflows, Custom Look, scheduling, and media/CTA template packs.
+No. This download is the free WordPress.org plugin with zero licence checks or external API calls. The separate Premium plugin adds writer-only logins, approval workflows, Custom Look, scheduling, and extra templates. Open **Go Premium** in the menu for the full list.
 
 == Screenshots ==
 
-1. Front-end write desk at `/write-blog` with template picker, section fields, featured photo focus, and live side-by-side preview.
+1. Intuitive write desk with template picker, section fields, featured photo focus, and live side-by-side preview.
 2. Live preview switching between Desktop and Mobile crop focus on the write desk.
 3. Main admin screen: quick links to the write desk and blog page, Look Match sampler, and Blog list settings.
 4. Admin Templates screen: Lock to one vs Show templates on create, with live template outline preview.
 
 == Changelog ==
+
+= 1.0.11 =
+* Directory listing copy: simpler, intuitive write / edit / publish language. Premium note lists upgrades without naming Cave.
 
 = 1.0.10 =
 * Featured upload: sanitize filename in nonce-checked save/autosave handlers (no separate $_FILES helper that broke Plugin Check).
@@ -110,6 +111,9 @@ No. This download is **The I.T. Bear Blog Writer** on WordPress.org — a standa
 * Initial WordPress.org release of The I.T. Bear Blog Writer.
 
 == Upgrade Notice ==
+
+= 1.0.11 =
+Clearer directory listing copy. Same plugin behaviour as 1.0.10.
 
 = 1.0.10 =
 Featured upload sanitization kept in nonce-checked handlers for Plugin Check. Includes 1.0.9 Match list fixes.
